@@ -1,0 +1,14 @@
+{
+  "name": "aerospike-config-as-code",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate:schema": "node scripts/validate.mjs schema/upstream/aerospike-server-8.1.1.json configs/aerospike.yaml",
+    "validate:policy": "node scripts/validate.mjs schema/policy/no-in-memory-storage.json configs/aerospike.yaml"
+  },
+  "dependencies": {
+    "ajv": "^8.18.0",
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.8.0"
+  }
+}

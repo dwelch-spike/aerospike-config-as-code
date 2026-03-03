@@ -1,0 +1,22 @@
+service:
+  cluster-name: demo
+
+network:
+  service:
+    port: 3000
+  heartbeat:
+    mode: mesh
+    port: 3002
+  fabric:
+    port: 3001
+
+namespaces:
+  test:
+    replication-factor: 2
+    storage-engine:
+      type: device
+      files:
+        - /opt/aerospike/data/test.dat
+      filesize:
+        value: 2
+        unit: G

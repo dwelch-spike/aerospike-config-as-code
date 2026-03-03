@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema",
+  "title": "Org policy: disallow in-memory storage",
+  "description": "Extends the upstream Aerospike schema to forbid storage-engine type 'memory' in any namespace.",
+  "allOf": [
+    { "$ref": "../upstream/aerospike-server-8.1.1.json" },
+    {
+      "properties": {
+        "namespaces": {
+          "patternProperties": {
+            "^[a-zA-Z0-9_\\-$]+$": {
+              "properties": {
+                "storage-engine": {
+                  "not": {
+                    "properties": {
+                      "type": { "const": "memory" }
+                    },
+                    "required": ["type"]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

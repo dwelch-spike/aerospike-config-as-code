@@ -1,0 +1,34 @@
+name: Validate Aerospike Config
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  schema-check:
+    name: Schema Validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Validate against upstream Aerospike schema
+        run: npm run validate:schema
+
+  policy-check:
+    name: Org Policy Check
+    needs: schema-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Validate against org policy (no in-memory storage)
+        run: npm run validate:policy
