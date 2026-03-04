@@ -14,9 +14,9 @@ namespaces:
   test:
     replication-factor: 2
     storage-engine:
-      type: device
+      type: memory
       files:
         - /opt/aerospike/data/test.dat
       filesize:
         value: 2
-        unit: G
+        unit: Gi
