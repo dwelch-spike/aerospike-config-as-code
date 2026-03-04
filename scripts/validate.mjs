@@ -55,14 +55,41 @@ for (const ref of collectRefs(schema)) {
   }
 }
 
+function resolve(obj, jsonPath) {
+  const parts = jsonPath.split("/").filter(Boolean);
+  let cur = obj;
+  for (const p of parts) {
+    if (cur == null || typeof cur !== "object") return undefined;
+    cur = cur[p];
+  }
+  return cur;
+}
+
+function formatError(e, config) {
+  const where = e.instancePath || "(root)";
+
+  if (e.keyword === "not") {
+    const actual = resolve(config, e.instancePath);
+    if (actual && typeof actual === "object" && actual.type) {
+      return `  ${where}: type '${actual.type}' is not allowed by org policy`;
+    }
+    return `  ${where}: value is not allowed by org policy`;
+  }
+
+  return `  ${where}: ${e.message}`;
+}
+
 const validate = ajv.compile(schema);
 const ok = validate(config);
 
 if (!ok) {
   console.error(`\u274c INVALID: ${configPath}`);
+  const seen = new Set();
   for (const e of validate.errors ?? []) {
-    const where = e.instancePath || "(root)";
-    console.error(`  ${where}: ${e.message}`);
+    const line = formatError(e, config);
+    if (seen.has(line)) continue;
+    seen.add(line);
+    console.error(line);
   }
   process.exit(1);
 }

@@ -19,4 +19,4 @@ namespaces:
         - /opt/aerospike/data/test.dat
       filesize:
         value: 2
-        unit: G
+        unit: Gi
